@@ -1,1 +1,29 @@
-<!-- CarePoint frontend -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17243b"><title>CarePoint Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<section id="authView" class="auth-shell">
+  <div class="auth-art"><div class="brand light"><span class="brand-mark">✚</span><span>CarePoint</span></div><div class="art-copy"><p class="eyebrow">YOUR HEALTH, OUR PRIORITY</p><h1>Care that feels<br><em>closer.</em></h1><p>One simple place to manage appointments, connect with doctors, and keep your health journey organized.</p></div><div class="art-bottom"><span>✦ Trusted care. Thoughtful technology.</span><span>01 / 03</span></div><div class="orb orb-one"></div><div class="orb orb-two"></div></div>
+  <div class="auth-panel"><div class="mobile-brand brand"><span class="brand-mark">✚</span><span>CarePoint</span></div><div class="auth-card">
+    <div class="auth-heading"><p class="eyebrow">WELCOME TO CAREPOINT</p><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to continue to your clinic dashboard.</p></div>
+    <div class="auth-tabs"><button class="tab active" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+    <form id="loginForm" class="form-stack"><label>Email address<input name="email" type="email" placeholder="you@example.com" required></label><label>Password<input name="password" type="password" placeholder="Enter your password" required></label><button class="btn primary full" type="submit">Sign in <span>→</span></button></form>
+    <form id="registerForm" class="form-stack hidden"><label>Full name<input name="name" minlength="2" placeholder="Your full name" required></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required></label><label>Phone number<input name="phone" minlength="7" placeholder="01xxxxxxxxx" required></label><div class="field-row"><label>Date of birth<input name="date_of_birth" type="date"></label><label>Gender<select name="gender"><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option></select></label></div><label>Password<input name="password" type="password" minlength="8" placeholder="At least 8 characters" required></label><button class="btn primary full" type="submit">Create patient account <span>→</span></button></form>
+    <p class="auth-foot">By continuing, you agree to keep your account information secure.</p>
+  </div></div>
+</section>
+<div id="appView" class="app-shell hidden">
+  <aside class="sidebar"><div class="brand light"><span class="brand-mark">✚</span><span>CarePoint</span></div><p class="side-label">WORKSPACE</p><nav id="sideNav"><button class="nav-item active" data-page="overview"><span>▦</span> Overview</button><button class="nav-item" data-page="appointments"><span>▣</span> Appointments</button><button class="nav-item" data-page="doctors"><span>♙</span> Doctors</button><button class="nav-item patient-only" data-page="records"><span>♡</span> Medical records</button><button class="nav-item doctor-only" data-page="schedule"><span>◷</span> My schedule</button></nav><div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✦</span><b>Need assistance?</b><small>Your clinic information, all in one place.</small></div><button id="logoutBtn" class="logout"><span>↪</span> Sign out</button></div></aside>
+  <main class="main-area"><header class="topbar"><div><p class="eyebrow" id="dateLabel">YOUR CARE, SIMPLIFIED</p><h2 id="pageTitle">Overview</h2></div><div class="top-user"><div class="avatar" id="userAvatar">U</div><div><b id="userName">User</b><small id="userRole">Patient</small></div><span class="chevron">⌄</span></div></header>
+    <section id="pageContent" class="page-content"><div class="loading">Preparing your dashboard…</div></section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>

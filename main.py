@@ -89,3 +89,26 @@ def doctor_dashboard(
         "message": "Welcome to Doctor Dashboard",
         "user": current_user["name"]
     }
+# Small profile endpoint used by the web frontend to resolve the logged-in
+# patient's/doctor's clinic record ID without exposing other users' records.
+@app.get("/my-profile")
+def my_clinic_profile(current_user: dict = Depends(get_current_user)):
+    connection = get_db_connection()
+    try:
+        cursor = connection.cursor()
+        if current_user["role"] == "Patient":
+            cursor.execute("SELECT patient_id, phone, date_of_birth, gender FROM Patients WHERE user_id = ?", (current_user["user_id"],))
+            row = cursor.fetchone()
+            return {"role": "Patient", "profile": dict(row) if row else None}
+        if current_user["role"] == "Doctor":
+            cursor.execute("SELECT doctor_id, phone, specialty_id FROM Doctors WHERE user_id = ?", (current_user["user_id"],))
+            row = cursor.fetchone()
+            return {"role": "Doctor", "profile": dict(row) if row else None}
+        return {"role": current_user["role"], "profile": None}
+    finally:
+        connection.close()
+
+# Serve the frontend from the same FastAPI origin so API requests need no CORS setup.
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend", html=True), name="frontend")
